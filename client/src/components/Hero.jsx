@@ -1,14 +1,44 @@
-import heroImage from '../images/illustration-working.svg'
-
-export default function Main() {
-    return <section className="hero py-6 lg:pt-7">
-        <div className='hero-inner grid gap-7 lg:gap-0 grid-cols-1'>
-            <picture className="hero-image pl-6 lg:pl-0">
-                <img src={heroImage} alt="" />
-            </picture>
-            <div className="site-desc flex flex-col justify-center gap-6 lg:gap-5">
-                <h1 className="title text-4xl text-center ">Make your URL easy to share</h1>
-                <p className="subtitle">Shortening your URL makes it easier to share on social media, email, text messages and more. Try it out below and see for yourself.</p>
+export default function Hero() {
+    return <section className="hero">
+        <div className='hero-inner'>
+            <div className="site-desc flex flex-col gap-6 lg:gap-5 animate-fade-in-up">
+                <h1 className="title">
+                    Shorten. Share.{' '}
+                    <span className="highlight">Track.</span>
+                </h1>
+                <p className="subtitle">
+                    Transform long, messy URLs into clean, powerful short links.
+                    Track every click with real-time analytics and boost your digital presence.
+                </p>
+                <div className="hero-cta-group">
+                    <a href="#shortener" className="btn-hero-primary">
+                        Start Shortening →
+                    </a>
+                    <a href="#features" className="btn-hero-secondary">
+                        Learn More
+                    </a>
+                </div>
+                <div className="hero-stats animate-fade-in-up delay-3">
+                    <div className="stat-item">
+                        <div className="stat-number gradient-text">10M+</div>
+                        <div className="stat-label">Links Created</div>
+                    </div>
+                    <div className="stat-item">
+                        <div className="stat-number gradient-text">50M+</div>
+                        <div className="stat-label">Clicks Tracked</div>
+                    </div>
+                    <div className="stat-item">
+                        <div className="stat-number gradient-text">100K+</div>
+                        <div className="stat-label">Active Users</div>
+                    </div>
+                </div>
+            </div>
+            <div className="hero-visual animate-fade-in delay-2">
+                <div className="hero-orb">
+                    <div className="orbit-dot"></div>
+                    <div className="orbit-dot"></div>
+                    <div className="orbit-dot"></div>
+                </div>
             </div>
         </div>
     </section>

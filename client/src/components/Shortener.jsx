@@ -5,16 +5,22 @@ const apiUrl = process.env.REACT_APP_API_URL
 export default function Shortener(props) {
     const [input, setInput] = useState("")
     const [loading, setLoading] = useState(false)
+    const [error, setError] = useState("")
 
     function handleInputChange(e) {
         const { value } = e.target
         setInput(value)
+        if (error) setError("")
     }
 
     async function handleClick() {
-        if (input === '') return;
-        
+        if (input === '') {
+            setError("Please paste a URL to shorten")
+            return;
+        }
+
         setLoading(true)
+        setError("")
         try {
             const response = await fetch(`${apiUrl}/`, {
                 method: 'POST',
@@ -24,7 +30,7 @@ export default function Shortener(props) {
                 },
             })
             if(response.status === 404) {
-                alert('Unable to reach server')
+                setError('Unable to reach server. Please try again.')
                 setInput("")
                 setLoading(false)
                 return;
@@ -33,7 +39,7 @@ export default function Shortener(props) {
             const data = await response.json()
 
             if (!response.ok) {
-                alert(data.message)
+                setError(data.message || 'Something went wrong')
                 setInput("")
                 setLoading(false)
                 return;
@@ -48,9 +54,16 @@ export default function Shortener(props) {
             setLoading(false)
         }
         catch (err) {
-            alert('Server Error')
+            setError('Server error. Please check your connection.')
             setInput("")
             setLoading(false)
+        }
+    }
+
+    function handleKeyDown(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault()
+            handleClick()
         }
     }
 
@@ -60,22 +73,34 @@ export default function Shortener(props) {
         alignItems: "center",
     }
 
-    return <div className="shortener rounded-lg">
-        <form className="">
+    return <div className="shortener" id="shortener">
+        <p className="shortener-title">
+            Paste your link and <span className="gradient-text">shorten it</span> instantly
+        </p>
+        <form onSubmit={(e) => e.preventDefault()}>
             <div className="input-area">
-                <input type="url" placeholder="Shorten a link here..." id="input" onChange={handleInputChange} value={input} />
-                <p className="warning">Please add a link</p>
+                <span className="input-icon">🔗</span>
+                <input
+                    type="url"
+                    placeholder="Paste your long URL here..."
+                    id="input"
+                    onChange={handleInputChange}
+                    onKeyDown={handleKeyDown}
+                    value={input}
+                    className={error ? 'error' : ''}
+                />
+                {error && <p className="warning" style={{ display: 'block' }}>{error}</p>}
             </div>
             <button className="btn-cta" type="button" onClick={handleClick} disabled={loading}>
                 {loading ?
                 <PulseLoader
                     color={'white'}
                     cssOverride={override}
-                    size={11}
+                    size={10}
                     aria-label="Loading Spinner"
                     data-testid="loader"
                 />
-                : 'Shorten it!'}
+                : 'Shorten Link →'}
             </button>
         </form>
     </div>
